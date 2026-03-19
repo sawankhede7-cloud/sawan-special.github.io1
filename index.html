@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sawan's Magic! 🍭</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            background: linear-gradient(315deg, #fffae6 0%, #a2d2ff 74%);
+            color: #333;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            overflow: hidden;
+        }
+        .shinchan-card {
+            padding: 25px;
+            background: #fff;
+            border: 8px solid #ff4d4d;
+            border-radius: 40px;
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.1);
+            width: 320px;
+            max-width: 85%;
+        }
+        h1 { color: #ff4d4d; font-size: 1.8rem; margin: 10px 0; }
+        
+        /* Tumhara dialogue box style */
+        .my-dialogue { 
+            background: #ffcc00; 
+            padding: 12px; 
+            border-radius: 20px; 
+            font-weight: bold; 
+            margin-bottom: 15px;
+            border: 3px solid #000;
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+
+        .shin-img { width: 140px; margin: 10px 0; border-radius: 15px; }
+        
+        button {
+            background: #ff4d4d;
+            color: #fff;
+            border: none;
+            padding: 18px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.3rem;
+            box-shadow: 0 6px 0 #b30000;
+            width: 100%;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+        button:active { transform: translateY(4px); box-shadow: none; }
+        .credit { margin-top: 20px; font-size: 0.8rem; color: #999; }
+    </style>
+</head>
+<body>
+
+    <div class="shinchan-card" id="main">
+        <h1 id="welcomeText">Oye! ✨</h1>
+        
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueXN6bm96Y2I0eXp6bm96Y2I0eXp6bm96Y2I0eXp6bm96Y2I0JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/mZpIsG6H5V3a/giphy.gif" class="shin-img">
+
+        <div class="my-dialogue">
+            Oye idhar ha bhai idhar click kar 👊🏻 teri ma ke per padhun 😜
+        </div>
+        
+        <button onclick="unlock()">CLICK KAR! 🎁</button>
+        
+        <div class="credit">Developed by Sawan</div>
+    </div>
+
+    <script>
+        // URL se automatic naam nikalne ka system
+        const params = new URLSearchParams(window.location.search);
+        let guestName = params.get('n') || "Dost";
+
+        // Title mein naam set karna
+        document.getElementById('welcomeText').innerText = "Oye " + guestName + "!";
+
+        function unlock() {
+            confetti({ particleCount: 250, spread: 80, origin: { y: 0.6 } });
+            document.getElementById('main').innerHTML = `
+                <h1 style="font-size:2.2rem;">Waah, ${guestName}! 🎊</h1>
+                <p style="font-size:1.3rem; color:#ff4d4d;">Sawan kehta hai tum ekdum jhakaas ho!</p>
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueXN6bm96Y2I0eXp6bm96Y2I0eXp6bm96Y2I0eXp6bm96Y2I0JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/11T1ycqTG2EcB2/giphy.gif" style="width:160px; border-radius:20px;">
+                <p style="font-style:italic; margin-top:15px;">"Action Kamen, bachao!" 🦸‍♂️</p>
+                <div class="credit">Made with ❤️ by Sawan</div>
+            `;
+        }
+    </script>
+</body>
+</html>
